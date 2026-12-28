@@ -299,8 +299,8 @@ PRICE_BENCHMARKS: list[tuple[str, str, str, float, bool, int, str]] = [
 
 def build_default_config() -> dict:
     return {
-        "gemini_fast_model": "gemini-2.5-flash",
-        "gemini_curator_model": "gemini-2.5-flash",
+        "gemini_fast_model": "gemini-3.5-flash-lite",
+        "gemini_curator_model": "gemini-3.5-flash-lite",
         "min_discount_pct": 30,
         "min_rarity_score": 75,
         "schedule_enabled": True,
