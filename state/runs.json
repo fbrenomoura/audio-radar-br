@@ -1,5 +1,126 @@
 [
   {
+    "id": "eb953d4248",
+    "trigger": "schedule",
+    "status": "completed",
+    "started_at": "2026-12-28T23:09:34.284270+00:00",
+    "finished_at": "2026-12-28T23:10:14.207638+00:00",
+    "total_collected": 157,
+    "total_unique_new": 39,
+    "total_evaluated": 39,
+    "total_approved": 1,
+    "bargains_count": 1,
+    "rare_count": 0,
+    "whatsapp_sent": true,
+    "whatsapp_error": null,
+    "sources_summary": {
+      "mercadolivre": {
+        "status": "challenge_or_login_required",
+        "error": "Mercado Livre (Apenas Usados) redirecionou para login (https://www.mercadolivre.com.br/gz/account-verification?go=https%3A%2F%2Flista.mercadolivre.com.br%2FSennheiser%2BIEM_ITEM%2ACONDITION_2230581_NoIndex_True&tid=dbb79979-76f3-4cb9-b756-710f6705af92). Exporte cookies atualizados via Cookie-Editor em Configurações."
+      },
+      "facebook_marketplace": {
+        "status": "challenge_or_login_required",
+        "error": "Facebook Marketplace (Nordeste) redirecionou para login (https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmarketplace%2Frecife%2Fsearch%2F%3Fquery%3DSennheiser%2BIEM). Exporte cookies atualizados via Cookie-Editor em Configurações."
+      },
+      "meuhifi": {
+        "status": "ok",
+        "items": 8
+      },
+      "enjoei": {
+        "status": "ok",
+        "items": 25
+      },
+      "soulsound": {
+        "status": "ok",
+        "items": 12
+      },
+      "hificlub": {
+        "status": "ok",
+        "items": 0
+      },
+      "kwhifi": {
+        "status": "ok",
+        "items": 25
+      },
+      "olx": {
+        "status": "ok",
+        "items": 1
+      },
+      "audiovintagebrasil": {
+        "status": "ok",
+        "items": 11
+      },
+      "bestcable": {
+        "status": "ok",
+        "items": 9
+      },
+      "genova": {
+        "status": "ok",
+        "items": 0
+      },
+      "retroaudiolab": {
+        "status": "ok",
+        "items": 10
+      },
+      "musicbid": {
+        "status": "ok",
+        "items": 0
+      },
+      "mercadodoaudio": {
+        "status": "ok",
+        "items": 0
+      },
+      "leiloesbr": {
+        "status": "ok",
+        "items": 25
+      },
+      "reverb_br": {
+        "status": "ok",
+        "items": 0
+      },
+      "classickeyboards": {
+        "status": "challenge_or_login_required",
+        "error": "Classic Keyboards bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "superbid": {
+        "status": "challenge_or_login_required",
+        "error": "Superbid Exchange bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "digittal": {
+        "status": "challenge_or_login_required",
+        "error": "Digittal Instrumentos (Outlet) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "seegma": {
+        "status": "ok",
+        "items": 11
+      },
+      "inovamusic": {
+        "status": "ok",
+        "items": 20
+      },
+      "reddit_audiofiliabrasil": {
+        "status": "challenge_or_login_required",
+        "error": "Reddit (r/audiofiliabrasil) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "forum_hardmob": {
+        "status": "challenge_or_login_required",
+        "error": "Fórum HardMOB (Classificados) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "headfi_br": {
+        "status": "challenge_or_login_required",
+        "error": "Head-Fi Classifieds (BR) exibiu verificação humana (cf-turnstile). O robô parou esta fonte automaticamente e seguiu para as demais."
+      },
+      "forum_adrenaline": {
+        "status": "challenge_or_login_required",
+        "error": "Fórum Adrenaline (Bazar) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "eletrolegal": {
+        "status": "ok",
+        "items": 0
+      }
+    }
+  },
+  {
     "id": "372155d78c",
     "trigger": "workflow_dispatch",
     "status": "completed",
