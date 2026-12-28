@@ -82,8 +82,13 @@ export const SettingsPage: React.FC<Props> = ({
   const [redditToken, setRedditToken] = useState("");
   const [reverbToken, setReverbToken] = useState("");
 
-  // Cookie-Editor JSON uploader
-  const [cookieDomain, setCookieDomain] = useState("olx.com.br");
+  // Dedicated priority account cookie boxes
+  const [olxCookies, setOlxCookies] = useState("");
+  const [fbCookies, setFbCookies] = useState("");
+  const [mlCookies, setMlCookies] = useState("");
+
+  // Cookie-Editor JSON uploader (secondary platforms)
+  const [cookieDomain, setCookieDomain] = useState("enjoei.com.br");
   const [cookieJsonText, setCookieJsonText] = useState("");
   const [cookieMapLocal, setCookieMapLocal] = useState<Record<string, unknown[]>>({});
 
@@ -154,6 +159,68 @@ export const SettingsPage: React.FC<Props> = ({
       setGeminiKey("");
       await onRefreshAll();
       flash(true, "Regras, chave Gemini e agendamento diário atualizados!");
+    } catch (e: any) {
+      flash(false, e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const saveDedicatedCookies = async (
+    label: string,
+    domain: string,
+    secretName: "COOKIES_OLX_JSON" | "COOKIES_FACEBOOK_JSON" | "COOKIES_MERCADOLIVRE_JSON",
+    slug: "olx" | "facebook_marketplace" | "mercadolivre",
+    rawJson: string,
+    clearFn: () => void
+  ) => {
+    setBusy(true);
+    try {
+      const parsed = JSON.parse(rawJson);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        throw new Error("Cole o array JSON exportado pela extensão Cookie-Editor.");
+      }
+      if (secretName === "COOKIES_FACEBOOK_JSON") {
+        const names = new Set(parsed.map((c: any) => String(c?.name || "")));
+        if (!names.has("c_user") || !names.has("xs")) {
+          throw new Error(
+            "Os cookies do Facebook não contêm 'c_user' e 'xs'. Confirme que você está logado na sua conta antes de exportar."
+          );
+        }
+      }
+      await saveRepoSecret(secretName, JSON.stringify(parsed));
+      // Ensure workflow on GitHub has the dedicated COOKIES_*_JSON env vars wired in
+      if (workflowInstalled) {
+        await ensureScanWorkflowInstalled(draft.schedule_time_brt, draft.schedule_enabled);
+      }
+      const domains = Array.from(new Set([...(draft.cookie_domains_configured || []), domain]));
+      const next: AppConfig = {
+        ...draft,
+        cookie_domains_configured: domains,
+        sources: draft.sources.map((s) => (s.slug === slug ? { ...s, enabled: true, auth_status: "authenticated", last_error: null } : s)),
+      };
+      await writeStateJson("config.json", next, `chore(config): connect ${slug} cookies`);
+      setDraft(next);
+      onConfigSaved(next);
+      clearFn();
+      await onRefreshAll();
+      flash(true, `${label} conectado com sucesso (Secret ${secretName}) e workflow sincronizado!`);
+    } catch (e: any) {
+      flash(false, `Erro em ${label}: ${e.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const testPriorityAccounts = async () => {
+    setBusy(true);
+    try {
+      await ensureScanWorkflowInstalled(draft.schedule_time_brt, draft.schedule_enabled);
+      await dispatchScanWorkflow("full_scan", { source_filter: "olx,facebook_marketplace,mercadolivre" });
+      flash(
+        true,
+        "Varredura de teste disparada apenas para OLX + Facebook Marketplace (Nordeste) + Mercado Livre (Usados)! Acompanhe em Agentes & Execução."
+      );
     } catch (e: any) {
       flash(false, e.message);
     } finally {
@@ -395,90 +462,203 @@ export const SettingsPage: React.FC<Props> = ({
 
       {/* TAB 4: COOKIES & APIS */}
       {tab === "cookies" && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-            <h2 className="text-base font-semibold text-slate-900">Cookies de Login (via Cookie-Editor)</h2>
-            <p className="text-xs text-slate-600">
-              Como o bot roda sem servidor local no GitHub Actions, exporte seus cookies usando a extensão gratuita <strong>Cookie-Editor</strong> (formato JSON) após fazer login no seu navegador. Eles são criptografados direto no Secret <code>BROWSER_COOKIES_JSON</code>.
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {COOKIE_PLATFORMS.map((p) => {
-                const ok = (draft.cookie_domains_configured || []).includes(p.domain);
-                return (
-                  <button
-                    key={p.domain}
-                    onClick={() => setCookieDomain(p.domain)}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
-                      cookieDomain === p.domain
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                        : ok
-                        ? "border-emerald-200 bg-emerald-50/50 text-emerald-700"
-                        : "border-slate-200 bg-slate-50 text-slate-600"
-                    }`}
+        <div className="space-y-6">
+          {/* Dedicated 3 Priority Accounts */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 text-xs text-slate-700 space-y-1">
+            <p className="font-semibold text-emerald-900">Como conectar suas 3 contas principais em 30 segundos cada:</p>
+            <p>1. Instale a extensão gratuita <strong>Cookie-Editor</strong> no Chrome/Edge/Brave/Firefox.</p>
+            <p>2. Clique no botão <em>Abrir site</em> de cada card abaixo (confirme que já está logado).</p>
+            <p>3. Clique no ícone do Cookie-Editor → <strong>Export → Export as JSON</strong> e cole no campo correspondente.</p>
+            <p className="text-slate-500">Cada conta vai para um Secret criptografado separado no GitHub (uma não sobrescreve a outra).</p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            {[
+              {
+                label: "OLX Brasil",
+                subtitle: "Acesso à conta para evitar bloqueio HTTP 403",
+                domain: "olx.com.br",
+                secret: "COOKIES_OLX_JSON" as const,
+                slug: "olx" as const,
+                openUrl: "https://www.olx.com.br",
+                value: olxCookies,
+                setValue: setOlxCookies,
+              },
+              {
+                label: "Facebook Marketplace (Nordeste)",
+                subtitle: "Filtrado apenas para as 9 capitais/estados do NE (PE, BA, CE, RN, PB, AL, SE, PI, MA)",
+                domain: "facebook.com",
+                secret: "COOKIES_FACEBOOK_JSON" as const,
+                slug: "facebook_marketplace" as const,
+                openUrl: "https://www.facebook.com/marketplace/recife/",
+                value: fbCookies,
+                setValue: setFbCookies,
+              },
+              {
+                label: "Mercado Livre (Apenas Usados)",
+                subtitle: "Filtro estrito condition=used + descarta lacrados/novos",
+                domain: "mercadolivre.com.br",
+                secret: "COOKIES_MERCADOLIVRE_JSON" as const,
+                slug: "mercadolivre" as const,
+                openUrl: "https://www.mercadolivre.com.br",
+                value: mlCookies,
+                setValue: setMlCookies,
+              },
+            ].map((acc) => {
+              const connected = Boolean(secrets[acc.secret]);
+              return (
+                <div key={acc.secret} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col gap-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">{acc.label}</h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5">{acc.subtitle}</p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        connected ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {connected ? "Conectado ✓" : "Aguardando"}
+                    </span>
+                  </div>
+                  <a
+                    href={acc.openUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
                   >
-                    {ok ? "✓ " : ""}{p.label}
+                    Abrir {acc.label.split(" ")[0]}
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <textarea
+                    rows={4}
+                    value={acc.value}
+                    onChange={(e) => acc.setValue(e.target.value)}
+                    placeholder={`Cole o JSON do Cookie-Editor (${acc.domain})...`}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[11px] font-mono text-slate-900"
+                  />
+                  <button
+                    disabled={busy || !acc.value.trim()}
+                    onClick={() =>
+                      saveDedicatedCookies(
+                        acc.label,
+                        acc.domain,
+                        acc.secret,
+                        acc.slug,
+                        acc.value,
+                        () => acc.setValue("")
+                      )
+                    }
+                    className="mt-auto rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    Salvar Cookies ({acc.secret})
                   </button>
-                );
-              })}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div>
+              <p className="text-sm font-semibold text-slate-900">Testar as 3 contas agora</p>
+              <p className="text-xs text-slate-500">
+                Dispara uma varredura rápida apenas em OLX, Facebook Marketplace (Nordeste) e Mercado Livre (Usados).
+              </p>
             </div>
-            <textarea
-              rows={5}
-              value={cookieJsonText}
-              onChange={(e) => setCookieJsonText(e.target.value)}
-              placeholder={`Cole o JSON de cookies de ${cookieDomain}...`}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-900"
-            />
-            <button onClick={saveCookieForDomain} disabled={busy || !cookieJsonText.trim()} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
-              Criptografar & Salvar Cookies de {cookieDomain}
+            <button
+              disabled={busy}
+              onClick={testPriorityAccounts}
+              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+            >
+              Testar Agora: OLX + Facebook Nordeste + Mercado Livre Usados
             </button>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-            <h2 className="text-base font-semibold text-slate-900">Tokens de API & Telegram (Opcionais)</h2>
-            <div className="grid grid-cols-2 gap-2">
-              <input value={tgApiId} onChange={(e) => setTgApiId(e.target.value)} placeholder="TELEGRAM_API_ID" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
-              <input type="password" value={tgApiHash} onChange={(e) => setTgApiHash(e.target.value)} placeholder="TELEGRAM_API_HASH" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+              <h2 className="text-base font-semibold text-slate-900">Outras Plataformas (Cookies Extras)</h2>
+              <p className="text-xs text-slate-600">
+                Para Enjoei, Shopee, Instagram ou Fóruns, salve os cookies no Secret complementar <code>BROWSER_COOKIES_JSON</code>.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {COOKIE_PLATFORMS.map((p) => {
+                  const ok = (draft.cookie_domains_configured || []).includes(p.domain);
+                  return (
+                    <button
+                      key={p.domain}
+                      onClick={() => setCookieDomain(p.domain)}
+                      className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                        cookieDomain === p.domain
+                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                          : ok
+                          ? "border-emerald-200 bg-emerald-50/50 text-emerald-700"
+                          : "border-slate-200 bg-slate-50 text-slate-600"
+                      }`}
+                    >
+                      {ok ? "✓ " : ""}{p.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <textarea
+                rows={4}
+                value={cookieJsonText}
+                onChange={(e) => setCookieJsonText(e.target.value)}
+                placeholder={`Cole o JSON de cookies de ${cookieDomain}...`}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-900"
+              />
+              <button onClick={saveCookieForDomain} disabled={busy || !cookieJsonText.trim()} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
+                Criptografar & Salvar Cookies de {cookieDomain}
+              </button>
             </div>
-            <input type="password" value={tgSession} onChange={(e) => setTgSession(e.target.value)} placeholder="TELEGRAM_SESSION (StringSession Telethon)" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
-            <button
-              onClick={async () => {
-                setBusy(true);
-                try {
-                  if (tgApiId.trim()) await saveRepoSecret("TELEGRAM_API_ID", tgApiId.trim());
-                  if (tgApiHash.trim()) await saveRepoSecret("TELEGRAM_API_HASH", tgApiHash.trim());
-                  if (tgSession.trim()) await saveRepoSecret("TELEGRAM_SESSION", tgSession.trim());
-                  setTgApiId(""); setTgApiHash(""); setTgSession("");
-                  await onRefreshAll();
-                  flash(true, "Credenciais do Telegram salvas nos Secrets!");
-                } catch (e: any) { flash(false, e.message); } finally { setBusy(false); }
-              }}
-              className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-white"
-            >
-              Salvar Telegram
-            </button>
 
-            <div className="border-t border-slate-100 pt-3 space-y-2">
-              {[
-                { key: "ML_ACCESS_TOKEN", label: "Mercado Livre Token", val: mlToken, setVal: setMlToken },
-                { key: "REDDIT_ACCESS_TOKEN", label: "Reddit Token", val: redditToken, setVal: setRedditToken },
-                { key: "REVERB_API_TOKEN", label: "Reverb Token", val: reverbToken, setVal: setReverbToken },
-              ].map((it) => (
-                <div key={it.key} className="flex gap-2">
-                  <input type="password" value={it.val} onChange={(e) => it.setVal(e.target.value)} placeholder={`${it.label}${secrets[it.key] ? " (salvo)" : ""}`} className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
-                  <button
-                    onClick={async () => {
-                      if (!it.val.trim()) return;
-                      await saveRepoSecret(it.key, it.val.trim());
-                      it.setVal("");
-                      await onRefreshAll();
-                      flash(true, `${it.key} salvo!`);
-                    }}
-                    className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-white"
-                  >
-                    Salvar
-                  </button>
-                </div>
-              ))}
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+              <h2 className="text-base font-semibold text-slate-900">Tokens de API & Telegram (Opcionais)</h2>
+              <div className="grid grid-cols-2 gap-2">
+                <input value={tgApiId} onChange={(e) => setTgApiId(e.target.value)} placeholder="TELEGRAM_API_ID" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+                <input type="password" value={tgApiHash} onChange={(e) => setTgApiHash(e.target.value)} placeholder="TELEGRAM_API_HASH" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+              </div>
+              <input type="password" value={tgSession} onChange={(e) => setTgSession(e.target.value)} placeholder="TELEGRAM_SESSION (StringSession Telethon)" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+              <button
+                onClick={async () => {
+                  setBusy(true);
+                  try {
+                    if (tgApiId.trim()) await saveRepoSecret("TELEGRAM_API_ID", tgApiId.trim());
+                    if (tgApiHash.trim()) await saveRepoSecret("TELEGRAM_API_HASH", tgApiHash.trim());
+                    if (tgSession.trim()) await saveRepoSecret("TELEGRAM_SESSION", tgSession.trim());
+                    setTgApiId(""); setTgApiHash(""); setTgSession("");
+                    await onRefreshAll();
+                    flash(true, "Credenciais do Telegram salvas nos Secrets!");
+                  } catch (e: any) { flash(false, e.message); } finally { setBusy(false); }
+                }}
+                className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-white"
+              >
+                Salvar Telegram
+              </button>
+
+              <div className="border-t border-slate-100 pt-3 space-y-2">
+                {[
+                  { key: "ML_ACCESS_TOKEN", label: "Mercado Livre Token", val: mlToken, setVal: setMlToken },
+                  { key: "REDDIT_ACCESS_TOKEN", label: "Reddit Token", val: redditToken, setVal: setRedditToken },
+                  { key: "REVERB_API_TOKEN", label: "Reverb Token", val: reverbToken, setVal: setReverbToken },
+                ].map((it) => (
+                  <div key={it.key} className="flex gap-2">
+                    <input type="password" value={it.val} onChange={(e) => it.setVal(e.target.value)} placeholder={`${it.label}${secrets[it.key] ? " (salvo)" : ""}`} className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+                    <button
+                      onClick={async () => {
+                        if (!it.val.trim()) return;
+                        await saveRepoSecret(it.key, it.val.trim());
+                        it.setVal("");
+                        await onRefreshAll();
+                        flash(true, `${it.key} salvo!`);
+                      }}
+                      className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-white"
+                    >
+                      Salvar
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

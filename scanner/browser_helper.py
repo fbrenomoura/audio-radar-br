@@ -81,7 +81,15 @@ async def playwright_cookie_context() -> AsyncIterator[Any]:
                 "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             ),
         )
-        cookies = normalize_cookie_editor_cookies(os.environ.get("BROWSER_COOKIES_JSON", ""))
+        cookie_envs = [
+            "BROWSER_COOKIES_JSON",
+            "COOKIES_OLX_JSON",
+            "COOKIES_FACEBOOK_JSON",
+            "COOKIES_MERCADOLIVRE_JSON",
+        ]
+        cookies: list[dict[str, Any]] = []
+        for env_name in cookie_envs:
+            cookies.extend(normalize_cookie_editor_cookies(os.environ.get(env_name, "")))
         if cookies:
             try:
                 await context.add_cookies(cookies)

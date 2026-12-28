@@ -407,7 +407,7 @@
   "sources": [
     {
       "slug": "mercadolivre",
-      "name": "Mercado Livre",
+      "name": "Mercado Livre (Apenas Usados)",
       "category": "marketplaces",
       "collector_type": "api_ml",
       "base_url": "https://lista.mercadolivre.com.br",
@@ -441,16 +441,26 @@
     },
     {
       "slug": "facebook_marketplace",
-      "name": "Facebook Marketplace",
+      "name": "Facebook Marketplace (Nordeste)",
       "category": "marketplaces",
       "collector_type": "browser_session",
       "base_url": "https://www.facebook.com/marketplace",
       "login_url": "https://www.facebook.com/login",
       "cookie_domain": "facebook.com",
       "requires_auth": true,
-      "enabled": false,
+      "enabled": true,
       "auth_status": "not_logged_in",
-      "custom_targets": [],
+      "custom_targets": [
+        "recife",
+        "salvador",
+        "fortaleza",
+        "natal",
+        "joaopessoa",
+        "maceio",
+        "aracaju",
+        "teresina",
+        "saoluis"
+      ],
       "is_custom": false
     },
     {

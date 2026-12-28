@@ -100,3 +100,36 @@ async def test_multiagent_curation_rules_offline(monkeypatch):
     assert "Sennheiser HD600 impecável" in titles
     assert "Sansui AU-717 Dual Mono Revisado" in titles
     assert not any("DT 770" in t or "Almofada" in t or "Denon" in t or "Scarlett" in t for t in titles)
+
+
+def test_facebook_nordeste_filter():
+    from scanner.collectors import is_valid_nordeste_fb_listing
+
+    ok1, loc1 = is_valid_nordeste_fb_listing("Sennheiser HD600", "R$ 1.200 Recife, PE", "recife")
+    assert ok1 is True and "Recife" in loc1
+
+    ok2, loc2 = is_valid_nordeste_fb_listing("Receiver Sansui", "R$ 2.500 Salvador, BA", "salvador")
+    assert ok2 is True and "Salvador" in loc2
+
+    ok3, _ = is_valid_nordeste_fb_listing("Receiver Sansui", "R$ 2.500 São Paulo, SP", "recife")
+    assert ok3 is False
+
+    ok4, _ = is_valid_nordeste_fb_listing("Microfone Shure", "$ 250 USD Miami", "fortaleza")
+    assert ok4 is False
+
+    ok5, _ = is_valid_nordeste_fb_listing("Caixas KEF", "R$ 1.900 Curitiba - PR", "natal")
+    assert ok5 is False
+
+
+def test_multi_secret_cookie_merge():
+    olx_raw = json.dumps([{"name": "olx_tok", "value": "1", "domain": ".olx.com.br"}])
+    fb_raw = json.dumps([{"name": "c_user", "value": "2", "domain": ".facebook.com"}, {"name": "xs", "value": "3", "domain": ".facebook.com"}])
+    ml_raw = json.dumps([{"name": "ssid", "value": "4", "domain": ".mercadolivre.com.br"}])
+    merged = (
+        normalize_cookie_editor_cookies(olx_raw)
+        + normalize_cookie_editor_cookies(fb_raw)
+        + normalize_cookie_editor_cookies(ml_raw)
+    )
+    names = {c["name"] for c in merged}
+    assert {"olx_tok", "c_user", "xs", "ssid"}.issubset(names)
+

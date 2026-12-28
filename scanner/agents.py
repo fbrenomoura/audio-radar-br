@@ -155,18 +155,24 @@ class QueryPlannerAgent:
                     default_mp.append(bq)
 
         prompt = (
-            "Gere um plano conciso de buscas para áudio usado (barganhas ou raros) no Brasil.\n"
+            "Gere um plano conciso de buscas para equipamentos de áudio no Brasil.\n"
+            "IMPORTANTE: NÃO inclua nomes de sites/marketplaces (OLX, Mercado Livre, Facebook, Shopee, Enjoei) "
+            "nem palavras de condição (usado, usada, seminovo, barato) nas strings de busca.\n"
             f"Sub-nichos ativos: {[{'slug': n['slug'], 'name': n['name'], 'brands': n.get('brands', [])[:8]} for n in niches]}\n"
             f"Watchlist: {watchlist_terms}\n"
             'Retorne JSON: {"marketplace_queries": ["..."], "specialized_queries": ["..."]}'
         )
+        def _clean_query(q: str) -> str:
+            s = re.sub(r"\b(olx|mercado\s*livre|facebook|shopee|enjoei|usados?|seminovos?)\b", " ", q, flags=re.IGNORECASE)
+            return re.sub(r"\s+", " ", s).strip()
+
         try:
             res = await gemini_service.generate_structured_json(
                 prompt, "Agente Planejador do Audio Radar BR. Responda apenas JSON válido.", config, "fast"
             )
             if isinstance(res, dict) and res.get("marketplace_queries"):
-                mp = [str(x).strip() for x in res.get("marketplace_queries", []) if str(x).strip()]
-                sp = [str(x).strip() for x in res.get("specialized_queries", []) if str(x).strip()]
+                mp = [_clean_query(str(x)) for x in res.get("marketplace_queries", []) if _clean_query(str(x))]
+                sp = [_clean_query(str(x)) for x in res.get("specialized_queries", []) if _clean_query(str(x))]
                 return QueryPlan(
                     marketplace_queries=list(dict.fromkeys(watchlist_terms[:3] + mp))[:10],
                     specialized_queries=list(dict.fromkeys(watchlist_terms[:2] + sp))[:6],

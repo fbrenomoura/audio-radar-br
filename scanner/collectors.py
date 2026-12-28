@@ -82,6 +82,11 @@ async def collect_mercadolivre(source: dict, queries: list[str], max_items: int 
                     ext_id = str(item.get("id") or "")
                     if not ext_id or ext_id in seen_ids:
                         continue
+                    if str(item.get("condition") or "").lower() != "used":
+                        continue
+                    title_txt = (item.get("title") or "").strip()
+                    if re.search(r"\b(lacrado|produto novo|novo na caixa|novo com nf)\b", title_txt, re.IGNORECASE):
+                        continue
                     seen_ids.add(ext_id)
                     price = float(item["price"]) if item.get("price") is not None else None
                     addr = item.get("address") or {}
@@ -91,7 +96,7 @@ async def collect_mercadolivre(source: dict, queries: list[str], max_items: int 
                             source_slug=source["slug"],
                             source_name=source["name"],
                             external_id=ext_id,
-                            title=(item.get("title") or "").strip(),
+                            title=title_txt,
                             url=item.get("permalink") or "",
                             price_brl=price,
                             raw_price_text=f"R$ {price:,.2f}" if price else "",
@@ -115,7 +120,7 @@ async def collect_mercadolivre(source: dict, queries: list[str], max_items: int 
         for query in queries[:3]:
             if len(results) >= max_items:
                 break
-            search_url = f"https://lista.mercadolivre.com.br/{quote_plus(query)}_ITEM*CONDITION_2230581"
+            search_url = f"https://lista.mercadolivre.com.br/{quote_plus(query)}_ITEM*CONDITION_2230581_NoIndex_True"
             resp = await page.goto(search_url, wait_until="domcontentloaded", timeout=25000)
             status = resp.status if resp else None
             html = await page.content()
@@ -130,6 +135,11 @@ async def collect_mercadolivre(source: dict, queries: list[str], max_items: int 
                 href = link_el.get("href") or ""
                 title = link_el.get_text(" ", strip=True)
                 if len(title) < 5:
+                    continue
+                card_text = card.get_text(" ", strip=True)
+                if re.search(r"\b(lacrado|produto novo com nf|novo na caixa)\b", title, re.IGNORECASE):
+                    continue
+                if re.search(r"\bnovo\s*\|", card_text, re.IGNORECASE) or re.search(r"condi[çc][ãa]o:\s*novo", card_text, re.IGNORECASE):
                     continue
                 price_el = card.select_one(".andes-money-amount__fraction, .poly-price__current")
                 price_brl = parse_brl_price(price_el.get_text(" ", strip=True) if price_el else "")
@@ -551,39 +561,125 @@ async def collect_forum(source: dict, _queries: list[str], max_items: int = 25) 
     return results
 
 
-def _build_platform_urls(source: dict, queries: list[str]) -> list[str]:
+DEFAULT_NORDESTE_HUBS = [
+    "recife", "salvador", "fortaleza", "natal", "joaopessoa",
+    "maceio", "aracaju", "teresina", "saoluis",
+]
+
+NON_NE_LOCATION_RE = re.compile(
+    r"(?:,\s*|-\s*|\b)(?:SP|RJ|MG|ES|PR|SC|RS|DF|GO|MT|MS|TO|PA|AM|AC|RO|RR|AP)\b"
+    r"|\b(?:s[ãa]o paulo|rio de janeiro|belo horizonte|curitiba|florian[óo]polis|"
+    r"porto alegre|bras[íi]lia|goi[âa]nia|bel[ée]m|manaus|campinas|guarulhos|"
+    r"santo andr[ée]|niter[óo]i|vit[óo]ria\s*-\s*es|cuiab[áa]|campo grande)\b",
+    re.IGNORECASE,
+)
+
+NE_LOCATION_MATCH_RE = re.compile(
+    r"\b(?:recife|olinda|jaboat[ãa]o|caruaru|petrolina|paulista|salvador|feira de santana|"
+    r"lauro de freitas|vit[óo]ria da conquista|ilh[ée]us|itabuna|fortaleza|caucaia|"
+    r"juazeiro do norte|sobral|maracana[úu]|natal|mossor[óo]|parnamirim|jo[ãa]o pessoa|"
+    r"campina grande|macei[óo]|arapiraca|aracaju|teresina|parna[íi]ba|s[ãa]o lu[íi]s|"
+    r"imperatriz|PE|BA|CE|RN|PB|AL|SE|PI|MA)\b",
+    re.IGNORECASE,
+)
+
+
+def is_valid_nordeste_fb_listing(title: str, text_blob: str, hub: str = "") -> tuple[bool, str]:
+    """Filters Facebook Marketplace listings strictly to Northeast Brazil (Nordeste)."""
+    combined = f"{title} {text_blob}"
+    if ("$" in combined and "R$" not in combined) or re.search(r"\b(USD|EUR|GBP)\b", combined):
+        return False, ""
+    if NON_NE_LOCATION_RE.search(text_blob):
+        return False, ""
+    m = NE_LOCATION_MATCH_RE.search(text_blob)
+    if m:
+        return True, m.group(0)
+    hub_label = hub.capitalize() if hub else "Nordeste"
+    return True, f"Nordeste ({hub_label})"
+
+
+def _extract_olx_next_data(soup: BeautifulSoup, source: dict) -> list[RawListing]:
+    script = soup.find("script", id="__NEXT_DATA__")
+    if not script or not script.string:
+        return []
+    try:
+        data = json.loads(script.string)
+    except Exception:
+        return []
+    page_props = ((data.get("props") or {}).get("pageProps") or {})
+    ads = page_props.get("ads") or []
+    out: list[RawListing] = []
+    for ad in ads:
+        if not isinstance(ad, dict):
+            continue
+        title = str(ad.get("subject") or ad.get("title") or "").strip()
+        url = str(ad.get("url") or "").strip()
+        if not title or not url:
+            continue
+        price_raw = str(ad.get("price") or ad.get("priceValue") or "")
+        images = ad.get("images") or []
+        img = None
+        if images and isinstance(images[0], dict):
+            img = images[0].get("original") or images[0].get("thumbnail")
+        loc = str(ad.get("location") or "").strip() or None
+        ext_id = str(ad.get("listId") or ad.get("id") or hash(url))
+        out.append(
+            RawListing(
+                source_slug=source["slug"],
+                source_name=source["name"],
+                external_id=ext_id,
+                title=title[:220],
+                url=url,
+                price_brl=parse_brl_price(price_raw),
+                raw_price_text=price_raw[:40],
+                image_url=str(img) if img else None,
+                location=loc,
+                description_snippet=str(ad.get("description") or title)[:260],
+            )
+        )
+    return out
+
+
+def _build_platform_urls(source: dict, queries: list[str]) -> list[tuple[str, str]]:
+    """Returns list of (url, hub_label) tuples."""
     custom = [u.strip() for u in (source.get("custom_targets") or []) if u and u.strip()]
     slug = source["slug"]
     if slug == "facebook_groups":
-        return [u for u in custom if u.startswith("http")][:5]
+        return [(u, "") for u in custom if u.startswith("http")][:5]
     if slug == "instagram_profiles":
-        return [u if u.startswith("http") else f"https://www.instagram.com/{u.lstrip('@')}/" for u in custom[:6]]
+        return [(u if u.startswith("http") else f"https://www.instagram.com/{u.lstrip('@')}/", "") for u in custom[:6]]
     q_list = queries[:3] if queries else ["receiver vintage", "sennheiser", "shure sm7b"]
     if slug == "olx":
-        return [f"https://www.olx.com.br/brasil?q={quote_plus(q)}" for q in q_list]
+        return [(f"https://www.olx.com.br/brasil?q={quote_plus(q)}", "") for q in q_list]
     if slug == "facebook_marketplace":
-        return [f"https://www.facebook.com/marketplace/search/?query={quote_plus(q)}" for q in q_list]
+        hubs = [h.lower() for h in custom if not h.startswith("http")] or DEFAULT_NORDESTE_HUBS
+        pairs: list[tuple[str, str]] = []
+        # Search across top Northeast capitals (capped at 6 loads for speed)
+        for q in q_list[:2]:
+            for hub in hubs[:3]:
+                pairs.append((f"https://www.facebook.com/marketplace/{hub}/search/?query={quote_plus(q)}", hub))
+        return pairs[:6]
     if slug == "enjoei":
-        return [f"https://www.enjoei.com.br/s?q={quote_plus(q)}" for q in q_list]
+        return [(f"https://www.enjoei.com.br/s?q={quote_plus(q)}", "") for q in q_list]
     if slug == "shopee":
-        return [f"https://shopee.com.br/search?keyword={quote_plus(q)}&used=1" for q in q_list]
+        return [(f"https://shopee.com.br/search?keyword={quote_plus(q)}&used=1", "") for q in q_list]
     if slug == "leiloesbr":
-        return [f"https://www.leiloesbr.com.br/busca_andamento.asp?txt={quote_plus(q)}" for q in q_list[:2]]
+        return [(f"https://www.leiloesbr.com.br/busca_andamento.asp?txt={quote_plus(q)}", "") for q in q_list[:2]]
     if slug == "superbid":
-        return [f"https://www.superbid.net/busca/{quote_plus(q)}" for q in q_list[:2]]
-    return [source["base_url"]]
+        return [(f"https://www.superbid.net/busca/{quote_plus(q)}", "") for q in q_list[:2]]
+    return [(source["base_url"], "")]
 
 
 async def collect_browser_platform(source: dict, queries: list[str], max_items: int = 25) -> list[RawListing]:
-    urls = _build_platform_urls(source, queries)
-    if not urls:
+    url_pairs = _build_platform_urls(source, queries)
+    if not url_pairs:
         return []
     results: list[RawListing] = []
     seen_urls: set[str] = set()
 
     async with playwright_cookie_context() as context:
         page = await context.new_page()
-        for url in urls:
+        for url, hub in url_pairs:
             if len(results) >= max_items:
                 break
             resp = await page.goto(url, wait_until="domcontentloaded", timeout=30000)
@@ -593,6 +689,19 @@ async def collect_browser_platform(source: dict, queries: list[str], max_items: 
             detect_access_challenge(status, page.url, html, source["name"], source.get("login_url", ""))
 
             soup = BeautifulSoup(html, "lxml")
+
+            # Structured extraction for OLX __NEXT_DATA__
+            if source["slug"] == "olx":
+                for olx_item in _extract_olx_next_data(soup, source):
+                    if olx_item.url in seen_urls:
+                        continue
+                    seen_urls.add(olx_item.url)
+                    results.append(olx_item)
+                    if len(results) >= max_items:
+                        break
+                if len(results) >= max_items:
+                    break
+
             selectors = [
                 "section[data-ds-component='DS-AdCard']", "div.olx-ad-card",
                 "div[data-testid='product-card']", "div.c-product-card",
@@ -620,6 +729,12 @@ async def collect_browser_platform(source: dict, queries: list[str], max_items: 
                 title = (title_el.get_text(" ", strip=True) if title_el else text_blob[:120]).strip()
                 if len(title) < 5:
                     continue
+                location = None
+                if source["slug"] == "facebook_marketplace":
+                    ok_ne, detected_loc = is_valid_nordeste_fb_listing(title, text_blob, hub)
+                    if not ok_ne:
+                        continue
+                    location = detected_loc
                 seen_urls.add(href)
                 img_el = card.select_one("img")
                 src_img = (img_el.get("src") or img_el.get("data-src") or "") if img_el else ""
@@ -633,6 +748,7 @@ async def collect_browser_platform(source: dict, queries: list[str], max_items: 
                         price_brl=parse_brl_price(text_blob),
                         raw_price_text="",
                         image_url=src_img if src_img.startswith("http") else None,
+                        location=location,
                         description_snippet=text_blob[:260],
                     )
                 )
