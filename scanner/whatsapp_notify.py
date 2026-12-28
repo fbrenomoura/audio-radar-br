@@ -78,18 +78,48 @@ async def send_callmebot_message(
             "Secrets WHATSAPP_PHONE e WHATSAPP_CALLMEBOT_KEY não estão configurados no GitHub."
         )
 
+    candidates = [clean_phone]
+    # Brazilian WhatsApp accounts often omit the extra 9 prefix (e.g. +55DDXXXXXXXX)
+    if re.fullmatch(r"\+55\d{2}9\d{8}", clean_phone):
+        candidates.append(f"{clean_phone[:5]}{clean_phone[6:]}")
+
+    last_err = ""
     async with httpx.AsyncClient(timeout=25.0) as client:
-        resp = await client.get(
-            CALLMEBOT_ENDPOINT,
-            params={"phone": clean_phone, "text": text, "apikey": clean_key},
-        )
-        body = (resp.text or "").strip()
-        if not (200 <= resp.status_code < 300):
-            raise RuntimeError(f"CallMeBot retornou HTTP {resp.status_code}: {body[:200]}")
-        low = body.lower()
-        if any(err in low for err in ("apikey is invalid", "invalid api", "apikey not found", "not allowed", "failed to send", "can not send")) and "message queued" not in low:
-            raise RuntimeError(f"CallMeBot recusou o envio: {body[:240]}")
-        return {"ok": True, "status_code": resp.status_code, "response": body[:200]}
+        for candidate in candidates:
+            resp = await client.get(
+                CALLMEBOT_ENDPOINT,
+                params={"phone": candidate, "text": text, "apikey": clean_key},
+            )
+            body = (resp.text or "").strip()
+            clean_body = re.sub(r"<[^>]+>", " ", body)
+            clean_body = re.sub(r"\s+", " ", clean_body).strip()
+            if clean_key:
+                clean_body = clean_body.replace(clean_key, "***")
+            clean_body = clean_body.replace(candidate, "***").replace(candidate.lstrip("+"), "***")
+            tail = clean_body[-320:]
+            low = clean_body.lower()
+
+            if not (200 <= resp.status_code < 300):
+                last_err = f"CallMeBot retornou HTTP {resp.status_code}: {tail}"
+                continue
+
+            if any(
+                err in low
+                for err in (
+                    "apikey is invalid",
+                    "invalid api",
+                    "apikey not found",
+                    "not allowed",
+                    "failed to send",
+                    "can not send",
+                )
+            ) and "message queued" not in low:
+                last_err = f"CallMeBot recusou o envio: {tail}"
+                continue
+
+            return {"ok": True, "status_code": resp.status_code, "response": tail}
+
+    raise RuntimeError(last_err or "Falha desconhecida ao enviar via CallMeBot.")
 
 
 async def send_test_whatsapp(dashboard_url: str) -> dict[str, Any]:
