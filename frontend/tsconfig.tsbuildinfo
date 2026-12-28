@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/blakejs.d.ts","./src/githubapi.ts","./src/main.tsx","./src/secretcrypto.ts","./src/types.ts","./src/pages/dashboardpage.tsx","./src/pages/executionpage.tsx","./src/pages/nichespage.tsx","./src/pages/settingspage.tsx"],"version":"5.9.3"}
