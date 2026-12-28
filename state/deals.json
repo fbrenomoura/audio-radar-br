@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "2fae60d62ebe13",
+    "source_slug": "kwhifi",
+    "source_name": "KW Hi-Fi",
+    "sub_niche_slug": "fones-iem",
+    "title": "Caixa Focal Diablo Utopia + Pedestais (Seminovo)",
+    "external_url": "https://kwhifi.com.br/produtos/caixa-focal-diablo-utopia-pedestais-seminovo/",
+    "image_url": "https://acdn-us.mitiendanube.com/stores/001/761/345/products/caixa-focal-diablo-utopia0-d9c27ffff891af0d9517537962090396-480-0.webp",
+    "location": null,
+    "canonical_brand": "Focal",
+    "canonical_model": "Utopia",
+    "condition_grade": "functional",
+    "asking_price_brl": 62500.0,
+    "estimated_market_brl": 14500.0,
+    "discount_pct": -331.0,
+    "classification": "RARE",
+    "deal_score": 61,
+    "rarity_score": 92,
+    "ai_reasoning": "Focal Utopia selecionado pela alta raridade no mercado brasileiro (índice 92/100). Headphone ultra hi-end muito raro no Brasil",
+    "price_confidence": "high",
+    "evaluated_by": "heuristic_fallback",
+    "price_dropped": false,
+    "created_at": "2026-12-28T12:34:25.673019+00:00"
+  }
+]

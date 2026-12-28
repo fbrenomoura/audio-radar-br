@@ -415,9 +415,12 @@
       "cookie_domain": "mercadolivre.com.br",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:05.094518+00:00",
+      "last_items_found": 0,
+      "last_error": "Mercado Livre redirecionou para login (https://www.mercadolivre.com.br/gz/account-verification?go=https%3A%2F%2Flista.mercadolivre.com.br%2Fheadphone_ITEM%2ACONDITION_2230581&tid=2fa85174-39a0-4210-90dc-329225092831). Exporte cookies atualizados via Cookie-Editor em Configurações."
     },
     {
       "slug": "olx",
@@ -431,7 +434,10 @@
       "enabled": true,
       "auth_status": "not_logged_in",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:16.452670+00:00",
+      "last_items_found": 0,
+      "last_error": null
     },
     {
       "slug": "facebook_marketplace",
@@ -459,7 +465,10 @@
       "enabled": true,
       "auth_status": "not_logged_in",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:08.172583+00:00",
+      "last_items_found": 25,
+      "last_error": null
     },
     {
       "slug": "shopee",
@@ -487,7 +496,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:08.772881+00:00",
+      "last_items_found": 8,
+      "last_error": null
     },
     {
       "slug": "hificlub",
@@ -501,7 +513,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:10.802891+00:00",
+      "last_items_found": 0,
+      "last_error": null
     },
     {
       "slug": "soulsound",
@@ -515,7 +530,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:09.875351+00:00",
+      "last_items_found": 12,
+      "last_error": null
     },
     {
       "slug": "kwhifi",
@@ -529,7 +547,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:11.005734+00:00",
+      "last_items_found": 25,
+      "last_error": null
     },
     {
       "slug": "bestcable",
@@ -543,7 +564,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:14.815182+00:00",
+      "last_items_found": 9,
+      "last_error": null
     },
     {
       "slug": "audiovintagebrasil",
@@ -557,7 +581,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:13.725880+00:00",
+      "last_items_found": 11,
+      "last_error": null
     },
     {
       "slug": "retroaudiolab",
@@ -571,7 +598,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:15.748099+00:00",
+      "last_items_found": 10,
+      "last_error": null
     },
     {
       "slug": "genova",
@@ -585,7 +615,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:15.258729+00:00",
+      "last_items_found": 0,
+      "last_error": null
     },
     {
       "slug": "leiloesbr",
@@ -599,7 +632,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:20.067147+00:00",
+      "last_items_found": 25,
+      "last_error": null
     },
     {
       "slug": "superbid",
@@ -611,9 +647,12 @@
       "cookie_domain": "superbid.net",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:22.167634+00:00",
+      "last_items_found": 0,
+      "last_error": "Superbid Exchange bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
     {
       "slug": "musicbid",
@@ -627,7 +666,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:19.305684+00:00",
+      "last_items_found": 1,
+      "last_error": null
     },
     {
       "slug": "mercadodoaudio",
@@ -641,7 +683,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:19.787179+00:00",
+      "last_items_found": 0,
+      "last_error": null
     },
     {
       "slug": "reverb_br",
@@ -655,7 +700,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:21.507392+00:00",
+      "last_items_found": 0,
+      "last_error": null
     },
     {
       "slug": "seegma",
@@ -669,7 +717,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:23.874796+00:00",
+      "last_items_found": 25,
+      "last_error": null
     },
     {
       "slug": "classickeyboards",
@@ -681,9 +732,12 @@
       "cookie_domain": "classickeyboards.com.br",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:21.890785+00:00",
+      "last_items_found": 0,
+      "last_error": "Classic Keyboards bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
     {
       "slug": "digittal",
@@ -695,9 +749,12 @@
       "cookie_domain": "digittalinstrumentos.com.br",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:22.521056+00:00",
+      "last_items_found": 0,
+      "last_error": "Digittal Instrumentos (Outlet) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
     {
       "slug": "inovamusic",
@@ -711,7 +768,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:23.528642+00:00",
+      "last_items_found": 20,
+      "last_error": null
     },
     {
       "slug": "eletrolegal",
@@ -725,7 +785,10 @@
       "enabled": true,
       "auth_status": "public",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:25.631997+00:00",
+      "last_items_found": 0,
+      "last_error": null
     },
     {
       "slug": "reddit_audiofiliabrasil",
@@ -737,9 +800,12 @@
       "cookie_domain": "reddit.com",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:23.576022+00:00",
+      "last_items_found": 0,
+      "last_error": "Reddit (r/audiofiliabrasil) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
     {
       "slug": "telegram_groups",
@@ -779,9 +845,12 @@
       "cookie_domain": "adrenaline.com.br",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:24.220118+00:00",
+      "last_items_found": 0,
+      "last_error": "Fórum Adrenaline (Bazar) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
     {
       "slug": "forum_hardmob",
@@ -793,9 +862,12 @@
       "cookie_domain": "hardmob.com.br",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:24.033376+00:00",
+      "last_items_found": 0,
+      "last_error": "Fórum HardMOB (Classificados) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
     {
       "slug": "headfi_br",
@@ -807,9 +879,12 @@
       "cookie_domain": "head-fi.org",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "public",
+      "auth_status": "challenge_or_login_required",
       "custom_targets": [],
-      "is_custom": false
+      "is_custom": false,
+      "last_scanned_at": "2026-12-28T12:34:24.321781+00:00",
+      "last_items_found": 0,
+      "last_error": "Head-Fi Classifieds (BR) exibiu verificação humana (cf-turnstile). O robô parou esta fonte automaticamente e seguiu para as demais."
     },
     {
       "slug": "instagram_profiles",

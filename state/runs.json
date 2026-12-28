@@ -1,1 +1,119 @@
-[]
+[
+  {
+    "id": "da2ae5db8d",
+    "trigger": "workflow_dispatch",
+    "status": "completed",
+    "started_at": "2026-12-28T12:34:03.961143+00:00",
+    "finished_at": "2026-12-28T12:34:25.673019+00:00",
+    "total_collected": 171,
+    "total_unique_new": 167,
+    "total_evaluated": 167,
+    "total_approved": 1,
+    "bargains_count": 0,
+    "rare_count": 1,
+    "whatsapp_sent": true,
+    "whatsapp_error": null,
+    "sources_summary": {
+      "mercadolivre": {
+        "status": "challenge_or_login_required",
+        "error": "Mercado Livre redirecionou para login (https://www.mercadolivre.com.br/gz/account-verification?go=https%3A%2F%2Flista.mercadolivre.com.br%2Fheadphone_ITEM%2ACONDITION_2230581&tid=2fa85174-39a0-4210-90dc-329225092831). Exporte cookies atualizados via Cookie-Editor em Configurações."
+      },
+      "enjoei": {
+        "status": "ok",
+        "items": 25
+      },
+      "meuhifi": {
+        "status": "ok",
+        "items": 8
+      },
+      "soulsound": {
+        "status": "ok",
+        "items": 12
+      },
+      "hificlub": {
+        "status": "ok",
+        "items": 0
+      },
+      "kwhifi": {
+        "status": "ok",
+        "items": 25
+      },
+      "audiovintagebrasil": {
+        "status": "ok",
+        "items": 11
+      },
+      "bestcable": {
+        "status": "ok",
+        "items": 9
+      },
+      "genova": {
+        "status": "ok",
+        "items": 0
+      },
+      "retroaudiolab": {
+        "status": "ok",
+        "items": 10
+      },
+      "olx": {
+        "status": "ok",
+        "items": 0
+      },
+      "musicbid": {
+        "status": "ok",
+        "items": 1
+      },
+      "mercadodoaudio": {
+        "status": "ok",
+        "items": 0
+      },
+      "leiloesbr": {
+        "status": "ok",
+        "items": 25
+      },
+      "reverb_br": {
+        "status": "ok",
+        "items": 0
+      },
+      "classickeyboards": {
+        "status": "challenge_or_login_required",
+        "error": "Classic Keyboards bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "superbid": {
+        "status": "challenge_or_login_required",
+        "error": "Superbid Exchange bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "digittal": {
+        "status": "challenge_or_login_required",
+        "error": "Digittal Instrumentos (Outlet) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "inovamusic": {
+        "status": "ok",
+        "items": 20
+      },
+      "reddit_audiofiliabrasil": {
+        "status": "challenge_or_login_required",
+        "error": "Reddit (r/audiofiliabrasil) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "seegma": {
+        "status": "ok",
+        "items": 25
+      },
+      "forum_hardmob": {
+        "status": "challenge_or_login_required",
+        "error": "Fórum HardMOB (Classificados) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "forum_adrenaline": {
+        "status": "challenge_or_login_required",
+        "error": "Fórum Adrenaline (Bazar) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "headfi_br": {
+        "status": "challenge_or_login_required",
+        "error": "Head-Fi Classifieds (BR) exibiu verificação humana (cf-turnstile). O robô parou esta fonte automaticamente e seguiu para as demais."
+      },
+      "eletrolegal": {
+        "status": "ok",
+        "items": 0
+      }
+    }
+  }
+]
