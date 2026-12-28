@@ -87,7 +87,7 @@ async def send_callmebot_message(
         if not (200 <= resp.status_code < 300):
             raise RuntimeError(f"CallMeBot retornou HTTP {resp.status_code}: {body[:200]}")
         low = body.lower()
-        if "apikey is invalid" in low or "invalid api" in low or "error" in low:
+        if any(err in low for err in ("apikey is invalid", "invalid api", "apikey not found", "not allowed", "failed to send", "can not send")) and "message queued" not in low:
             raise RuntimeError(f"CallMeBot recusou o envio: {body[:240]}")
         return {"ok": True, "status_code": resp.status_code, "response": body[:200]}
 
