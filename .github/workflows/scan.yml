@@ -2,7 +2,7 @@ name: Audio Radar BR — Varredura Multiagentes
 
 on:
   schedule:
-    - cron: "0 11 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       mode:
