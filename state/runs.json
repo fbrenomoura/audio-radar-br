@@ -1,5 +1,34 @@
 [
   {
+    "id": "0ad53c00c1",
+    "trigger": "workflow_dispatch",
+    "status": "completed",
+    "started_at": "2026-12-29T18:37:12.992633+00:00",
+    "finished_at": "2026-12-29T18:37:54.321493+00:00",
+    "total_collected": 25,
+    "total_unique_new": 25,
+    "total_evaluated": 25,
+    "total_approved": 0,
+    "bargains_count": 0,
+    "rare_count": 0,
+    "whatsapp_sent": false,
+    "whatsapp_error": null,
+    "sources_summary": {
+      "mercadolivre": {
+        "status": "ok",
+        "items": 0
+      },
+      "olx": {
+        "status": "ok",
+        "items": 0
+      },
+      "facebook_marketplace": {
+        "status": "ok",
+        "items": 25
+      }
+    }
+  },
+  {
     "id": "eb953d4248",
     "trigger": "schedule",
     "status": "completed",
