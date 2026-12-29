@@ -9,7 +9,8 @@
   "whatsapp_enabled": true,
   "whatsapp_min_score": 0,
   "cookie_domains_configured": [
-    "olx.com.br"
+    "olx.com.br",
+    "mercadolivre.com.br"
   ],
   "global_blocked_terms": [
     "earpad",
@@ -417,12 +418,12 @@
       "cookie_domain": "mercadolivre.com.br",
       "requires_auth": false,
       "enabled": true,
-      "auth_status": "challenge_or_login_required",
+      "auth_status": "authenticated",
       "custom_targets": [],
       "is_custom": false,
       "last_scanned_at": "2026-12-28T23:09:39.048660+00:00",
       "last_items_found": 0,
-      "last_error": "Mercado Livre (Apenas Usados) redirecionou para login (https://www.mercadolivre.com.br/gz/account-verification?go=https%3A%2F%2Flista.mercadolivre.com.br%2FSennheiser%2BIEM_ITEM%2ACONDITION_2230581_NoIndex_True&tid=dbb79979-76f3-4cb9-b756-710f6705af92). Exporte cookies atualizados via Cookie-Editor em Configurações."
+      "last_error": null
     },
     {
       "slug": "olx",
