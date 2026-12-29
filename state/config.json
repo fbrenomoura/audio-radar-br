@@ -8,7 +8,9 @@
   "max_items_per_source": 25,
   "whatsapp_enabled": true,
   "whatsapp_min_score": 0,
-  "cookie_domains_configured": [],
+  "cookie_domains_configured": [
+    "olx.com.br"
+  ],
   "global_blocked_terms": [
     "earpad",
     "earpads",
