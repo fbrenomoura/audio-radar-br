@@ -60,6 +60,9 @@ jobs:
           WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
           WHATSAPP_CALLMEBOT_KEY: ${{ secrets.WHATSAPP_CALLMEBOT_KEY }}
           BROWSER_COOKIES_JSON: ${{ secrets.BROWSER_COOKIES_JSON }}
+          COOKIES_OLX_JSON: ${{ secrets.COOKIES_OLX_JSON }}
+          COOKIES_FACEBOOK_JSON: ${{ secrets.COOKIES_FACEBOOK_JSON }}
+          COOKIES_MERCADOLIVRE_JSON: ${{ secrets.COOKIES_MERCADOLIVRE_JSON }}
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
