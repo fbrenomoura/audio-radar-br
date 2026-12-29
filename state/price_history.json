@@ -9,5 +9,53 @@
   ],
   "hifiman::he400se": [
     580.0
+  ],
+  "native instruments::maschine mikro mk2": [
+    1325.0
+  ],
+  "native instruments::maschine mikro mk3": [
+    2500.0
+  ],
+  "sennheiser::hd 559": [
+    436.0
+  ],
+  "sennheiser::hd58x jubilee": [
+    5686.0
+  ],
+  "sennheiser::ew 300 iem g3": [
+    846.0
+  ],
+  "sennheiser::momentum 4 wireless": [
+    1938.0
+  ],
+  "sennheiser::cx plus true wireless": [
+    1357.0
+  ],
+  "sennheiser::hd 280 pro": [
+    580.0,
+    499.0
+  ],
+  "sennheiser::accentum open": [
+    599.0
+  ],
+  "sennheiser::hd 25": [
+    751.0,
+    1824.0,
+    1000.0
+  ],
+  "sennheiser::hd 458bt": [
+    426.0
+  ],
+  "sennheiser::momentum true wireless 4": [
+    1326.0
+  ],
+  "sennheiser::fone de ouvido sennheiser preto": [
+    308.0
+  ],
+  "sennheiser::hd 400s": [
+    273.0
+  ],
+  "sennheiser::hd 4.50btnc": [
+    334.0
   ]
 }
