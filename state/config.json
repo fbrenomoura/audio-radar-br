@@ -10,7 +10,8 @@
   "whatsapp_min_score": 0,
   "cookie_domains_configured": [
     "olx.com.br",
-    "mercadolivre.com.br"
+    "mercadolivre.com.br",
+    "facebook.com"
   ],
   "global_blocked_terms": [
     "earpad",
@@ -452,7 +453,7 @@
       "cookie_domain": "facebook.com",
       "requires_auth": true,
       "enabled": true,
-      "auth_status": "challenge_or_login_required",
+      "auth_status": "authenticated",
       "custom_targets": [
         "recife",
         "salvador",
@@ -467,7 +468,7 @@
       "is_custom": false,
       "last_scanned_at": "2026-12-28T23:09:40.719705+00:00",
       "last_items_found": 0,
-      "last_error": "Facebook Marketplace (Nordeste) redirecionou para login (https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmarketplace%2Frecife%2Fsearch%2F%3Fquery%3DSennheiser%2BIEM). Exporte cookies atualizados via Cookie-Editor em Configurações."
+      "last_error": null
     },
     {
       "slug": "enjoei",
