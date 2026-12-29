@@ -43,7 +43,14 @@
     "adaptador p2",
     "splitter"
   ],
-  "watchlist": [],
+  "watchlist": [
+    {
+      "id": "wl-1798570366746",
+      "query": "Maschine Mikro",
+      "target_price_brl": null,
+      "enabled": true
+    }
+  ],
   "sub_niches": [
     {
       "slug": "fones-iem",
