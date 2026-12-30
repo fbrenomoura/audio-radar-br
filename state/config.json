@@ -429,7 +429,7 @@
       "auth_status": "authenticated",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:04.170387+00:00",
+      "last_scanned_at": "2026-12-30T23:41:17.698319+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -446,7 +446,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:00.870622+00:00",
+      "last_scanned_at": "2026-12-30T23:41:15.496920+00:00",
       "last_items_found": 0,
       "last_error": "OLX Brasil bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -473,7 +473,7 @@
         "saoluis"
       ],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:17.635852+00:00",
+      "last_scanned_at": "2026-12-30T23:41:30.864319+00:00",
       "last_items_found": 25,
       "last_error": null
     },
@@ -490,8 +490,8 @@
       "auth_status": "not_logged_in",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:09.440519+00:00",
-      "last_items_found": 25,
+      "last_scanned_at": "2026-12-30T23:41:25.991533+00:00",
+      "last_items_found": 5,
       "last_error": null
     },
     {
@@ -521,7 +521,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:09.549560+00:00",
+      "last_scanned_at": "2026-12-30T23:41:21.486626+00:00",
       "last_items_found": 8,
       "last_error": null
     },
@@ -538,7 +538,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:13.918747+00:00",
+      "last_scanned_at": "2026-12-30T23:41:25.843903+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -555,7 +555,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:11.153504+00:00",
+      "last_scanned_at": "2026-12-30T23:41:27.108168+00:00",
       "last_items_found": 12,
       "last_error": null
     },
@@ -572,7 +572,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:12.613700+00:00",
+      "last_scanned_at": "2026-12-30T23:41:27.490587+00:00",
       "last_items_found": 25,
       "last_error": null
     },
@@ -589,7 +589,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:15.302741+00:00",
+      "last_scanned_at": "2026-12-30T23:41:30.095753+00:00",
       "last_items_found": 9,
       "last_error": null
     },
@@ -606,7 +606,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:17.111773+00:00",
+      "last_scanned_at": "2026-12-30T23:41:30.761095+00:00",
       "last_items_found": 11,
       "last_error": null
     },
@@ -623,7 +623,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:17.414525+00:00",
+      "last_scanned_at": "2026-12-30T23:41:30.746612+00:00",
       "last_items_found": 10,
       "last_error": null
     },
@@ -640,7 +640,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:17.960578+00:00",
+      "last_scanned_at": "2026-12-30T23:41:31.381820+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -657,7 +657,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:23.071693+00:00",
+      "last_scanned_at": "2026-12-30T23:41:35.961691+00:00",
       "last_items_found": 25,
       "last_error": null
     },
@@ -674,7 +674,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:20.311811+00:00",
+      "last_scanned_at": "2026-12-30T23:41:38.546904+00:00",
       "last_items_found": 0,
       "last_error": "Superbid Exchange bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -691,7 +691,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:21.749727+00:00",
+      "last_scanned_at": "2026-12-30T23:41:34.545890+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -708,7 +708,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:20.951898+00:00",
+      "last_scanned_at": "2026-12-30T23:41:35.485499+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -725,7 +725,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:23.159594+00:00",
+      "last_scanned_at": "2026-12-30T23:41:37.605409+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -742,7 +742,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:26.131200+00:00",
+      "last_scanned_at": "2026-12-30T23:41:39.798007+00:00",
       "last_items_found": 11,
       "last_error": null
     },
@@ -759,7 +759,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:23.615855+00:00",
+      "last_scanned_at": "2026-12-30T23:41:38.199406+00:00",
       "last_items_found": 0,
       "last_error": "Classic Keyboards bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -776,7 +776,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:24.010644+00:00",
+      "last_scanned_at": "2026-12-30T23:41:38.863665+00:00",
       "last_items_found": 0,
       "last_error": "Digittal Instrumentos (Outlet) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -793,7 +793,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:25.235385+00:00",
+      "last_scanned_at": "2026-12-30T23:41:40.292253+00:00",
       "last_items_found": 20,
       "last_error": null
     },
@@ -810,7 +810,7 @@
       "auth_status": "public",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:27.470102+00:00",
+      "last_scanned_at": "2026-12-30T23:41:41.999167+00:00",
       "last_items_found": 0,
       "last_error": null
     },
@@ -827,7 +827,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:25.339254+00:00",
+      "last_scanned_at": "2026-12-30T23:41:39.979963+00:00",
       "last_items_found": 0,
       "last_error": "Reddit (r/audiofiliabrasil) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -872,7 +872,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:26.140284+00:00",
+      "last_scanned_at": "2026-12-30T23:41:40.803529+00:00",
       "last_items_found": 0,
       "last_error": "Fórum Adrenaline (Bazar) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -889,7 +889,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:26.353723+00:00",
+      "last_scanned_at": "2026-12-30T23:41:40.500204+00:00",
       "last_items_found": 0,
       "last_error": "Fórum HardMOB (Classificados) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
     },
@@ -906,7 +906,7 @@
       "auth_status": "challenge_or_login_required",
       "custom_targets": [],
       "is_custom": false,
-      "last_scanned_at": "2026-12-29T20:40:26.563801+00:00",
+      "last_scanned_at": "2026-12-30T23:41:41.068073+00:00",
       "last_items_found": 0,
       "last_error": "Head-Fi Classifieds (BR) exibiu verificação humana (cf-turnstile). O robô parou esta fonte automaticamente e seguiu para as demais."
     },

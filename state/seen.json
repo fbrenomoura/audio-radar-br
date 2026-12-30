@@ -1142,5 +1142,217 @@
   "b436486046696057f344e02d19900196355fcfdda365c0956bd1a5136ffc3b00": {
     "price_brl": null,
     "seen_at": "2026-12-29T20:40:58.745671+00:00"
+  },
+  "9c63b84dfd4acaaa2159496614aaf94d20530d4a283038cafadc444d68f91edf": {
+    "price_brl": 1325.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "4df8b4d3a8b27a20c4640908e912ff7d021b74865418bfa03df4314399966ef3": {
+    "price_brl": 2500.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "91b82348beba09ad426ddfe5cae7cf694aef56fde1f3b5538705c301be4e7c94": {
+    "price_brl": 99.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "8a8e40c4f134bf122edaeab7397ee2069f0ac59e20bd9ebeea699109bbac318b": {
+    "price_brl": 49.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "aa23cd0d3a0ef8bbcc0f4ba3b19b9a92c32edfe10312e523e971ee4f31f53546": {
+    "price_brl": 99.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "e825bac8a97c12e5d8e7b0a65d97c8c3e87c678f0748f37910562ddeeaa70a34": {
+    "price_brl": 600.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "9b72d672df27fcf24bd33e90f0c4c35499df37f5624279e50141447df46c1141": {
+    "price_brl": 230.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "277ae1e101255eb39d930fe166e0076e4a1adafa9be5d491261ed5a30d96b75d": {
+    "price_brl": 280.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "fa6c67ae4125678a760ba53b8442bc34de75280e666c8c1b0d0c390cb6d3e4d2": {
+    "price_brl": 269.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "a324894937fd31690c099aa4e3aa63ceed0df1f097488489e8b222b5fec1f20a": {
+    "price_brl": 150.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ecc2badc383ee03a3c96980542e6b3de63735246f7406eb47ff7476797e3d04e": {
+    "price_brl": 850.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "12c5c8499cefe0950625d0f63970785bedb6362314aa8d1fdab70d30e7ae24d6": {
+    "price_brl": 160.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "074eb5609fa3c19dc3bfcbd821059d34c022655a93153b7b28d82906f1bbd0ef": {
+    "price_brl": 450.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "c00aaeea7d9ab99210c51f3e2118835605588f20a6530d7508fd068c3b4d5568": {
+    "price_brl": 10.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "2bcae5093fd80a29f2faf726e26c8c822ccf9b11636ad7e8cddef11e7cf260fb": {
+    "price_brl": 600.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "fb2df9a8b6cb9e06b2b81ba70e93f54a11745572ef5b04bd7d2c933493b398c7": {
+    "price_brl": 115.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "98f526be1938c319671582222ad71794ca093cac5c1d2eb9a11808fac703aaeb": {
+    "price_brl": 350.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "042bf472ab27516d84141543c8e29741fa936de4f9c24a8a2b5c5e2fc4d204c1": {
+    "price_brl": 320.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "c46ada7aad3ca0149b4edfdedddba0870c0d35a3b2ed7031e1069a5cb2c9a832": {
+    "price_brl": 800.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "b087a2e6948b818a7a8ff1f346370b7030130402859ee168d0d81fe4772795f0": {
+    "price_brl": 159.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ba581ebe611e202512d7ed51cde644144c0bf4b8b8e2e8bd7e6eda27c7e31724": {
+    "price_brl": 850.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ad07c66440de64d9d2e1f9cacd4db6cedbe0d65b168069ab7f7d226f6773a33b": {
+    "price_brl": 785.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "0832a6c633444d7d396d70964bb828f45866063546e4957b7c76545e611b3a75": {
+    "price_brl": 299.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ab8fa04746b777a0b139a7466bfbf12bda3d03e390c5fe388a2ec0f8d5844001": {
+    "price_brl": 230.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "41580686a3b240e6c2d385bd98c466a9d21408c215766fbd591382810edc3d38": {
+    "price_brl": 1150.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "a8af70eff7942ff436d780e77b9fc4805fad0e402dbcae5c01322597342d8ba2": {
+    "price_brl": 349.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "dcef7971d15ac091c2e96a590151082992e3029e64582d79b372ab802213ae81": {
+    "price_brl": 800.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "8f1372d818ff2f557742c8ebafbd69f431563d2aebd96a06c7db340c17ee6d3d": {
+    "price_brl": 1200.0,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "4a0d6a70e73176b0c67c3ba7538a079f2ef7c3cb759f41605d2190042a519888": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "9f564a7b29a2f8972aa829d30e29131e2aa386392a270f5a6c07d015b61d7b6d": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ab9231f9e470277fd1894faba2f084fca5dc905b70993f57c5323ae1e5210741": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "7d355f673e43604161db3888aac3121bee72db777ac8f3a380c0cb564efb395b": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "647a9e9bd9ce3572c5024227d5f2c20ccd2004b575d6a4e88e97da3aecc64b15": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "caf74567ca5a72b00c2fd231ee5a1fa87d15e4ae4ecf14070af61c447bc6aa0e": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ef7315ff9dba9d357a34eb3e6cc548bfe8f1d559bd73755063515b5f29dbcb90": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "f01f006fe03642a9fc410469f318af2a8aa8fabf842e74ab117c19614ad8374a": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "0716ba3b7a34c598fe00a1ba5ca0e47e96cfac14989b55685b82fec91b69bf16": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "dae8e3fc9ca213ffb316b5a3afb3fe736f460df4654fe17e88b2637e15356bad": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "62b162d17a3deb640d0027c00740ebbe4a2fc6933a8c6725218529cc85811717": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "899e5ae28fd359ca3dc98a9f7a1d22d834e811a0ae9aa8498de925a2b86a1d4f": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "4223247eb8c70957626446bbf616a4bf6554a1b1240900e8cc027311da87a5b4": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "b89061d9f645681ad6df1668a8ef39360294fa8a87487c92fd043469483661fd": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "ead3f74f603f30ce533c4748453d2a177cd5971461df7abe891b6ccfb8d2914f": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "945b305c8976815b764deb3010b6948ead366cb4b8068efac0ca28c76de26e4e": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "098ee7d1045e745c7135129a77b548293e0a289689eb60f31b8bc60c1d8fc6ee": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "0e1de04abd46f57f33ce6717402ba6cb5e9b4171c5797b36a2ec5b86623dd0c5": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "8663c29ecc1865f4a3d57db24a8ee4e6b52c801c280a05d881d1035bcf6b18fe": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "a4f91e703189f185c17efa92665522df5d1192619ae381027cca6fefcce2dab4": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "47098df1d64cd59b2d11e9bc99dde7861d9c1595f9c35beb36285387a3f134ba": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "20c77f2f0a4d00e2f0d5d7349c6076ebb7a295429753f40962bb2a015db5d617": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "3aa11c34238ae16a7cc1a45f1492edbcd66f423d793b8469c22aa83d31bba578": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "4e2f353acf7172c7cbac71ad958fe5cc620cc3b29bc3c7a5cc76a4b22e957301": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
+  },
+  "e50b22c8393407aa3a5686ce614ae85630c47795a72d499a08d3ddd68f29bb67": {
+    "price_brl": null,
+    "seen_at": "2026-12-30T23:42:10.011184+00:00"
   }
 }
