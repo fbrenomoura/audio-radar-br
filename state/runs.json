@@ -1,5 +1,126 @@
 [
   {
+    "id": "cbbcba985f",
+    "trigger": "schedule",
+    "status": "completed",
+    "started_at": "2027-01-01T20:38:52.463111+00:00",
+    "finished_at": "2027-01-01T20:39:46.854987+00:00",
+    "total_collected": 182,
+    "total_unique_new": 51,
+    "total_evaluated": 25,
+    "total_approved": 0,
+    "bargains_count": 0,
+    "rare_count": 0,
+    "whatsapp_sent": false,
+    "whatsapp_error": null,
+    "sources_summary": {
+      "mercadolivre": {
+        "status": "ok",
+        "items": 0
+      },
+      "olx": {
+        "status": "ok",
+        "items": 1
+      },
+      "meuhifi": {
+        "status": "ok",
+        "items": 8
+      },
+      "enjoei": {
+        "status": "ok",
+        "items": 25
+      },
+      "facebook_marketplace": {
+        "status": "ok",
+        "items": 25
+      },
+      "soulsound": {
+        "status": "ok",
+        "items": 12
+      },
+      "kwhifi": {
+        "status": "ok",
+        "items": 25
+      },
+      "hificlub": {
+        "status": "ok",
+        "items": 0
+      },
+      "retroaudiolab": {
+        "status": "ok",
+        "items": 10
+      },
+      "genova": {
+        "status": "ok",
+        "items": 0
+      },
+      "bestcable": {
+        "status": "ok",
+        "items": 9
+      },
+      "audiovintagebrasil": {
+        "status": "ok",
+        "items": 11
+      },
+      "superbid": {
+        "status": "challenge_or_login_required",
+        "error": "Superbid Exchange bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "mercadodoaudio": {
+        "status": "ok",
+        "items": 0
+      },
+      "musicbid": {
+        "status": "ok",
+        "items": 0
+      },
+      "leiloesbr": {
+        "status": "ok",
+        "items": 25
+      },
+      "classickeyboards": {
+        "status": "challenge_or_login_required",
+        "error": "Classic Keyboards bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "digittal": {
+        "status": "challenge_or_login_required",
+        "error": "Digittal Instrumentos (Outlet) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "reverb_br": {
+        "status": "ok",
+        "items": 0
+      },
+      "inovamusic": {
+        "status": "ok",
+        "items": 20
+      },
+      "seegma": {
+        "status": "ok",
+        "items": 11
+      },
+      "reddit_audiofiliabrasil": {
+        "status": "challenge_or_login_required",
+        "error": "Reddit (r/audiofiliabrasil) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "forum_hardmob": {
+        "status": "challenge_or_login_required",
+        "error": "Fórum HardMOB (Classificados) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "headfi_br": {
+        "status": "challenge_or_login_required",
+        "error": "Head-Fi Classifieds (BR) exibiu verificação humana (cf-turnstile). O robô parou esta fonte automaticamente e seguiu para as demais."
+      },
+      "forum_adrenaline": {
+        "status": "challenge_or_login_required",
+        "error": "Fórum Adrenaline (Bazar) bloqueou acesso automático (HTTP 403). Atualize os cookies da conta em Configurações > Contas & Cookies."
+      },
+      "eletrolegal": {
+        "status": "ok",
+        "items": 0
+      }
+    }
+  },
+  {
     "id": "6778ccef43",
     "trigger": "schedule",
     "status": "completed",

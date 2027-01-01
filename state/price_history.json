@@ -12,9 +12,11 @@
   ],
   "native instruments::maschine mikro mk2": [
     1325.0,
+    1325.0,
     1325.0
   ],
   "native instruments::maschine mikro mk3": [
+    2500.0,
     2500.0,
     2500.0
   ],
@@ -59,5 +61,32 @@
   ],
   "sennheiser::hd 4.50btnc": [
     334.0
+  ],
+  "shure::r$850 shure fortaleza, ce": [
+    850.0
+  ],
+  "tomate::bm-800 / my-1026": [
+    269.0
+  ],
+  "fifine::am8 ampligame": [
+    280.0
+  ],
+  "hyperx::quadcast": [
+    450.0
+  ],
+  "fduce::sl40x": [
+    350.0
+  ],
+  "sennheiser::e835 s": [
+    320.0
+  ],
+  "audio-technica::at2040": [
+    600.0
+  ],
+  "sennheiser::r$785 microfone duplo sennheiser patos, pb": [
+    785.0
+  ],
+  "shure::sm57": [
+    850.0
   ]
 }
